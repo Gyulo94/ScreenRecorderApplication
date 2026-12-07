@@ -3,6 +3,7 @@
 #include <QVBoxLayout>
 #include <Qlabel>
 #include <QPushButton>
+#include <QFileDialog>
 
 class AppManager {
     public:
@@ -20,6 +21,7 @@ class AppManager {
         QVBoxLayout *mainLayout;
         QLabel *titleLabel;
         QPushButton *recordButton;
+        QString outputFilePath;
 
         void setupUI() {
             mainWindow = new QMainWindow;
@@ -38,8 +40,17 @@ class AppManager {
             recordButton->setStyleSheet("font-size:16px;color:white;background-color:gray");
             mainLayout->addWidget(recordButton);
 
-            centralWidget->setLayout(mainLayout);
+            QObject::connect(recordButton, &QPushButton::clicked, [this](){
+                if(recordButton->text() == "녹화") {
+                    outputFilePath = QFileDialog::getSaveFileName(mainWindow, "녹화 저장", "", "Video Files (*.mp4");
 
+                    if(!outputFilePath.isEmpty()) {
+
+                    }
+                }
+            });
+
+            centralWidget->setLayout(mainLayout);
             mainWindow->setCentralWidget(centralWidget);
         }
 };
