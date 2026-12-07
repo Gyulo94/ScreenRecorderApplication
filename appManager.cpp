@@ -4,6 +4,7 @@
 #include <Qlabel>
 #include <QPushButton>
 #include <QFileDialog>
+#include "videoRecorder.cpp"
 
 class AppManager {
     public:
@@ -22,6 +23,8 @@ class AppManager {
         QLabel *titleLabel;
         QPushButton *recordButton;
         QString outputFilePath;
+
+        VideoRecorder recorder;
 
         void setupUI() {
             mainWindow = new QMainWindow;
@@ -45,8 +48,19 @@ class AppManager {
                     outputFilePath = QFileDialog::getSaveFileName(mainWindow, "녹화 저장", "", "Video Files (*.mp4");
 
                     if(!outputFilePath.isEmpty()) {
-
+                        if(recorder.startRecording(outputFilePath)) {
+                            recordButton->setText("정지");
+                            recordButton->setStyleSheet("background-color:red");
+                            mainWindow->showMinimized();
+                        }
                     }
+
+                }
+                else {
+                    recorder.stopRecording();
+                    recordButton->setText("녹화");
+                    recordButton->setStyleSheet("background-color: gray");
+                    mainWindow->showNormal();
                 }
             });
 

@@ -12,6 +12,7 @@ qt_add_executable(ScreenRecorderApplication
     mainwindow.h
     mainwindow.ui
     appManager.cpp
+    videoRecorder.cpp
 )
 
 target_link_libraries(ScreenRecorderApplication
